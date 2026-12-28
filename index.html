@@ -93,6 +93,12 @@ button{appearance:none;-webkit-appearance:none}
 @media(max-aspect-ratio:3/5){#art{background-size:100% auto}}
 @media(max-height:700px) and (orientation:portrait){#copy{font-size:min(var(--fs),5.1vw);min-height:6.75em}article{bottom:10vh}}
 #list.single img{min-height:120px}
+
+.tabs{width:100%;display:flex;gap:6px}
+#list .tabs button{font:15px "Songti SC",serif;flex:1;padding:10px 2px;justify-content:center;white-space:nowrap}
+#list .tabs .on{background:#f7d7b4;color:#321e2d}
+@media(max-width:440px){#list .tabs button{font-size:12px}}
+#filter{position:sticky;top:-2px;z-index:2;background:#291e2b;padding:5px 0}
 </style>
 <main id="home"><header><div class="brand"><svg viewBox="0 0 40 40"><path d="M20 22C11 4 -3 3 5 17Q7 22 15 21C0 24 11 40 20 22C29 40 40 24 25 21Q33 22 35 17C43 3 29 4 20 22ZM16 11Q20 15 20 23Q20 15 24 11M9 13L20 22L31 13M13 28L20 22L27 28"/></svg>视觉小说</div><button class="circle" id="full" aria-label="全屏" data-i="full"></button></header>
 <div class="hero"><div class="en">Only You</div><h1>只许你靠近</h1><p class="quote">而每一次，他们都不会推开彼此。</p><button class="primary" id="start">开始阅读</button></div>
@@ -102,4 +108,4 @@ button{appearance:none;-webkit-appearance:none}
 <article><div id="kind"></div><div id="copy"></div></article>
 <footer><button data-i="left" onclick="move(-1)">上一页</button><button id="count" onclick="settings()"></button><button id="next" onclick="move(1)"></button></footer><div id="track"></div></section>
 <dialog id="box"><div id="head"><h2></h2><button onclick="box.close()" data-i="x" aria-label="关闭"></button></div><div id="list"></div></dialog>
-<script defer src="reader.js"></script></html>
+<script defer src="reader.js?v=2"></script></html>

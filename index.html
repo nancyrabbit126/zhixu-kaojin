@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>只许你靠近 · 视觉小说</title>
+<link rel=preload href=title.otf as=font type="font/otf" crossorigin><link rel=preload href=cover.webp as=image>
+<style>
+@font-face{font-display:swap;font-family:title;src:url(title.otf)}
+#filter{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+#filter select{background:#413441;color:#fff2df;border:1px solid #fff3;border-radius:8px;padding:9px;font:inherit;width:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color:#fff5e8;background:#1e1521;font:16px 'Songti SC',STSong,'Noto Serif CJK SC',serif;--gold:#f7d7b4;--pad:max(22px,4vw);--fs:21px}
+body{margin:0;user-select:none;overflow:hidden}
+main,section,.bg,main:before,main:after{position:absolute;inset:0}
+main{background:url(cover.webp) 50% 50% / cover}
+main:before,main:after{content:'';pointer-events:none}
+main:before{background:linear-gradient(90deg,#150c1b55,transparent 65%),linear-gradient(0deg,#160e19ac,transparent 30%)}
+main:after{background:radial-gradient(1.5px 1.5px at 13% 25%,#ffefbb,transparent),radial-gradient(2px 2px at 34% 80%,#ffcf93,transparent),radial-gradient(1px 1px at 72% 46%,white,transparent);background-size:319px 289px;opacity:.7}
+button{font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px;border:0;background:none;touch-action:manipulation;transition:color .2s,background .2s}
+button:hover{color:var(--gold)}button:active{opacity:.75}
+svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.45}
+header,footer{display:flex;position:absolute;left:var(--pad);right:var(--pad);align-items:center;justify-content:space-between;z-index:2}
+header{top:max(3.5vh,env(safe-area-inset-top));text-shadow:0 1px 6px #221423}
+footer{bottom:max(3.5vh,env(safe-area-inset-bottom))}
+.brand{font-size:14px;letter-spacing:.25em;display:flex;align-items:center;gap:13px}
+.brand svg{width:32px;height:32px;color:var(--gold)}
+.circle{border-radius:50%;background:#22142538;border:1px solid #fff6;width:43px;height:43px}
+.hero{position:absolute;left:6%;width:43%;top:49%;transform:translateY(-50%);text-align:center}
+.en{font:italic clamp(24px,2.2vw,40px) Georgia,serif;color:var(--gold);letter-spacing:2px;display:flex;align-items:center;justify-content:center;gap:16px}
+.en:before,.en:after{content:"";width:17%;height:1px;background:linear-gradient(90deg,transparent,#ffdbb4)}
+.en:after{transform:rotate(180deg)}
+h1{font:normal 7.15vw/1.35 title,serif;letter-spacing:.08em;margin:.19em 0 .32em .08em;text-shadow:0 4px 32px #ffbc8c44}
+.quote{letter-spacing:.24em;font-size:clamp(15px,1.28vw,24px);margin:0 0 7vh;color:#ffe9da}
+.primary{height:58px;min-width:240px;padding:0 30px;border-radius:40px;font-size:19px;letter-spacing:.21em;background:linear-gradient(115deg,#fff5e4,#f5ceb1);color:#402436;box-shadow:0 0 0 4px #ffe2bc15,0 0 0 5px #ffe2bc55,0 5px 35px #efac9230;gap:25px}
+.primary:hover{color:#271321;background:#fff2db}
+nav{display:flex;gap:1.6vw}nav button{letter-spacing:.12em;font-size:15px}nav svg{color:var(--gold)}
+.credit{font-size:14px;letter-spacing:.2em}em{color:var(--gold);font-style:normal}
+[hidden]{display:none!important}
+section{overflow:hidden;background:#1d1520;touch-action:manipulation;cursor:pointer}
+.bg{background:center 32%/cover no-repeat}
+#blur{filter:blur(28px) brightness(.48);transform:scale(1.15)}
+#art{background-size:contain;background-position:center}
+section:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#110d1a99,transparent 18%,transparent 52%,#140e1bd9 78%,#130e19 100%)}
+section.clean:after,.clean #track,.clean header,.clean article,.clean footer{display:none}
+article{position:absolute;z-index:1;bottom:11vh;left:12%;right:12%;text-shadow:0 2px 6px #000;pointer-events:none}
+#copy{font-size:var(--fs);line-height:1.86;letter-spacing:.055em;min-height:3.72em;margin:.65em 0 0}
+#kind{font-size:15px;color:var(--gold);letter-spacing:.24em;display:flex;align-items:center;gap:16px}
+#kind:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,#ffd7bb80,transparent)}
+#read footer{bottom:max(1.8vh,env(safe-area-inset-bottom));font-size:14px}
+#read header{font-size:16px}
+#track{position:absolute;bottom:0;height:3px;background:var(--gold);z-index:3}
+dialog{padding:26px 30px;border-radius:20px;background:#291e2bf7;color:inherit;border:1px solid #ead2be4d;width:min(780px,94vw);max-height:86dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#110919a6;backdrop-filter:blur(10px)}
+h2{font-weight:400;letter-spacing:.16em;margin:0;font-size:23px}
+#head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+#list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#list button{background:#fff1;padding:14px;border-radius:8px;justify-content:start;text-align:left}
+#list button:hover,#list .on{background:#edc4aa36;color:var(--gold)}
+#list.gallery{grid-template-columns:repeat(3,1fr)}#list.gallery button{padding:0;position:relative;overflow:hidden}
+.gallery img{width:100%;aspect-ratio:1.5;object-fit:cover}
+.gallery small{position:absolute;bottom:0;padding:6px 10px;background:#180c1cb3;border-radius:0 10px 0 0}
+#list.single{display:block;text-align:center}#list.single img{width:100%;margin-bottom:12px}
+input{accent-color:#ffdfc3;width:95%}
+@media(min-aspect-ratio:3/2){#art{background-size:cover;background-position:center 22%}}
+@media(max-aspect-ratio:1/1){
+main{background-position:75% center}
+main:before{background:linear-gradient(#140d1955,transparent 25%,#170f1a10 38%,#1a1020bc 63%,#190f1efa)}
+.hero{width:100%;left:0;top:69%}
+h1{font-size:min(15vw,9vh)}.quote{font-size:14px;margin-bottom:5vh}
+.credit{display:none}nav{width:100%;justify-content:space-evenly}nav button{padding:8px 2px;font-size:14px;gap:6px}
+.primary{height:50px;min-width:205px;font-size:17px}
+#art{background-size:100% auto;background-position:center 33%}
+section.clean #art{background-position:center}
+article{left:6%;right:6%;bottom:10vh}
+#copy{min-height:7.44em;font-size:min(var(--fs),5.8vw);line-height:1.68}
+#read header{font-size:clamp(11px,3.45vw,15px);left:8px;right:8px}#read header button{padding:8px}
+dialog{padding:16px}#list{grid-template-columns:1fr}#list.gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-height:560px){.hero{top:46%}.en{font-size:18px}h1{font-size:6vw}.quote{margin-bottom:5vh;font-size:13px}.primary{min-width:180px;height:38px;font-size:15px}header,footer{top:auto}header{top:8px}footer{bottom:4px}article{bottom:12vh;left:6%;right:6%}#copy{font-size:16px;line-height:1.5;min-height:3em}#kind{display:none}#read footer{bottom:0}}
+@media(max-aspect-ratio:3/5){#art{background-size:112% auto;background-position:center 35%}section.clean #art{background-size:contain}article{bottom:12vh}}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){#art{background-position:center 23%}#copy{min-height:5em;font-size:min(var(--fs),3.5vw)}}
+@media(min-aspect-ratio:2/1){#art{background-size:contain;background-position:center}}
+@media(max-width:400px){.credit{display:none}nav button{font-size:13px;letter-spacing:.04em}}
+
+html,body,#read,#read *,button,button *,dialog,dialog *,*::before,*::after{
+ -webkit-tap-highlight-color:rgba(0,0,0,0)!important;
+ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{overscroll-behavior:none}
+#read,#art,#read article{touch-action:manipulation;cursor:default}
+#read::selection,#read *::selection{background:transparent;color:inherit}
+button:focus:not(:focus-visible),section:focus{outline:none;box-shadow:none}
+button:focus-visible{outline:2px solid #f6d2a3;outline-offset:2px}
+button{appearance:none;-webkit-appearance:none}
+#blur{display:none}#read{background:linear-gradient(#221b27,#3a2b38 34%,#1c141f 73%)}
+#art{pointer-events:none}
+@media(pointer:coarse){button:active{opacity:1}dialog::backdrop{backdrop-filter:none;background:#110919dd}}
+@media(max-aspect-ratio:3/5){#art{background-size:100% auto}}
+@media(max-height:700px) and (orientation:portrait){#copy{font-size:min(var(--fs),5.1vw);min-height:6.75em}article{bottom:10vh}}
+#list.single img{min-height:120px}
+</style>
+<main id="home"><header><div class="brand"><svg viewBox="0 0 40 40"><path d="M20 22C11 4 -3 3 5 17Q7 22 15 21C0 24 11 40 20 22C29 40 40 24 25 21Q33 22 35 17C43 3 29 4 20 22ZM16 11Q20 15 20 23Q20 15 24 11M9 13L20 22L31 13M13 28L20 22L27 28"/></svg>视觉小说</div><button class="circle" id="full" aria-label="全屏" data-i="full"></button></header>
+<div class="hero"><div class="en">Only You</div><h1>只许你靠近</h1><p class="quote">而每一次，他们都不会推开彼此。</p><button class="primary" id="start">开始阅读</button></div>
+<footer><nav><button onclick="menu()" data-i="book">章节目录</button><button onclick="gallery()" data-i="img">CG 画廊</button><button onclick="settings()" data-i="set">阅读设置</button></nav><span class="credit">沈以年　<em>✧</em>　傅渊</span></footer></main>
+<section hidden id="read"><div class="bg" id="blur"></div><div class="bg" id="art"></div>
+<header><button onclick="back()" data-i="home" aria-label="封面"></button><button id="chapter" onclick="menu()"></button><div><button onclick="clean()" data-i="eye" aria-label="隐藏文字"></button><button onclick="settings()" data-i="set" aria-label="设置"></button></div></header>
+<article><div id="kind"></div><div id="copy"></div></article>
+<footer><button data-i="left" onclick="move(-1)">上一页</button><button id="count" onclick="settings()"></button><button id="next" onclick="move(1)"></button></footer><div id="track"></div></section>
+<dialog id="box"><div id="head"><h2></h2><button onclick="box.close()" data-i="x" aria-label="关闭"></button></div><div id="list"></div></dialog>
+<script defer src="reader.js"></script></html>
